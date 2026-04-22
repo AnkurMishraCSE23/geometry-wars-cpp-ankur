@@ -1,0 +1,87 @@
+#pragma once
+
+#include"Vec2.h"
+#include<SFML/Graphics.hpp>
+
+class CTransform
+{
+public:
+	Vec2 position = { 0.0, 0.0 };
+	Vec2 velocity = { 0.0, 0.0 };
+	float angle = 0;
+
+	CTransform(const Vec2& pos, const Vec2& vel, float ang)
+		: position(pos)
+		, velocity(vel)
+		, angle(ang)
+	{}
+};
+
+class CShape
+{
+public:
+	sf::CircleShape circle;
+	//sf::RectangleShape rectangle;
+
+	CShape(float radius, int points, const sf::Color& fill, const sf::Color& outline, float thickness)
+		: circle(radius, points)
+	{
+		circle.setFillColor(fill);
+		circle.setOutlineColor(outline);
+		circle.setOutlineThickness(thickness);
+		circle.setOrigin(radius, radius);
+	}
+	//CShape(float length, float breadth, )
+};
+
+class CCollision
+{
+public:
+	float radius = 0;
+	CCollision(float rad)
+		: radius(rad)
+	{}
+};
+
+class CScore
+{
+public:
+	int score = 0;
+	CScore(int s)
+		: score(s)
+	{}
+};
+
+class CLifespan
+{
+public:
+	int remaining = 0;
+	int total = 0;
+
+	CLifespan(int time)
+		: remaining(time)
+		, total(time)
+	{}
+};
+
+class CInput
+{
+public:
+	bool up = false;
+	bool left = false;
+	bool right = false;
+	bool down = false;
+	bool shoot = false;
+
+	CInput(){}
+};
+
+class CCollisionWithBullet
+{
+public:
+	bool val = false;
+
+	CCollisionWithBullet(bool valIn)
+		: val(valIn)
+	{}
+};
